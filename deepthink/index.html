@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>DeepThink · 自助思考版</title>
+<style>
+:root{--ink:#161922;--sub:#626977;--line:#e6e8f0;--blue:#5363ee;--blue-dark:#3648ce;--wash:#f0f2ff;font:16px/1.6 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:#fff}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}button,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid #5e71f2;outline-offset:3px}button:disabled{cursor:default}button:not(:disabled):active{transform:translateY(1px)}.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:#fff}.band{background:linear-gradient(110deg,#5262ec,#5e75ee 52%,#4f60e9);color:white;text-align:center;font-size:12px;letter-spacing:.035em;font-weight:620;padding:8px 10px}header{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 clamp(12px,4vw,30px);border-bottom:1px solid #eff0f4}header strong{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:16px}button.icon{width:40px;height:40px;display:grid;place-items:center;border:0;background:transparent;color:#626977;border-radius:10px}button.icon:hover{background:#f1f2f6}.pill{font-size:12px;font-weight:650;color:#27764e;background:#e9f8ee;padding:3px 10px;border-radius:99px;white-space:nowrap}.pill::before{content:"";display:inline-block;width:6px;height:6px;border-radius:100%;background:#4baf72;vertical-align:2px;margin-right:5px}svg.glyph{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.main{overflow:auto;min-height:0;overscroll-behavior:contain}.welcome{width:min(100% - 30px,650px);min-height:100%;margin:auto;display:grid;align-content:center;justify-items:center;text-align:center;padding:20px 6px 34px}.welcome h1{font-size:clamp(20px,4.5vw,28px);line-height:1.35;letter-spacing:-.025em;margin:0 0 13px}.welcome p{color:var(--sub);font-size:15px;max-width:380px;margin:0 0 23px}.welcome .promo{padding:9px 16px;border-radius:99px;background:var(--wash);border:1px solid #e0e5fa;color:#3c54ad;font-weight:680;font-size:13px}.example{border:0;background:transparent;color:#616d89;font-size:13px;margin-top:11px;padding:7px 8px;text-decoration:underline;text-underline-offset:3px}.feed{width:min(100% - 32px,680px);margin:0 auto;padding:22px 0 26px}.turn{margin-bottom:28px;min-width:0}.bubble{width:fit-content;max-width:88%;margin:0 0 20px auto;padding:10px 15px;background:#f0f1f5;border-radius:19px 7px 19px 19px}.text{white-space:pre-wrap;overflow-wrap:anywhere}.reply{animation:enter .24s ease-out}.reply p{margin:11px 0 12px;line-height:1.85}.reply details{color:#5d6881;font-size:13px}.reply details summary{cursor:pointer;min-height:30px;display:list-item;padding:4px 2px}.reply details>div{background:#f6f7fb;border-radius:9px;padding:8px 10px;margin-top:3px}.reply-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:#626977}.reply-meta button{border:0;border-radius:8px;background:#f5f6f9;padding:6px 10px;font-size:12px}.cancelled{color:#626977;font-size:13px}.bottom{padding:8px 12px max(7px,env(safe-area-inset-bottom));background:#fff}.composer{width:min(100%,704px);margin:auto;padding:9px 11px 8px;border:1px solid #dddfe7;border-radius:22px;box-shadow:0 5px 16px #20205009}.composer:focus-within{border-color:#91a0f0;box-shadow:0 0 0 2px #6577fb1e}.composer textarea{width:100%;border:0;outline:0!important;resize:none;min-height:34px;max-height:108px;line-height:1.45;padding:5px 4px 3px;color:var(--ink);display:block;background:transparent}.composer textarea::placeholder,dialog textarea::placeholder{color:#707888}.tools{display:flex;gap:6px;align-items:center;min-height:36px}.chip{border:1px solid #e7e9f0;border-radius:99px;background:white;padding:5px 10px;font-size:12px;white-space:nowrap;color:#414958}.chip[aria-pressed=true]{background:var(--wash);color:#344cb0;border-color:#d9dffc}.send{border:0;border-radius:100%;width:36px;height:36px;display:grid;place-items:center;margin-left:auto;background:var(--blue);color:white;flex:none}.send:disabled{background:#edeef3;color:#8a90a0}.fine{margin:6px 0 0;text-align:center;color:#60697b;font-size:11px}dialog{max-width:min(calc(100% - 32px),412px);width:100%;max-height:calc(100dvh - 28px);overflow:auto;border:0;padding:21px;background:white;border-radius:23px;box-shadow:0 18px 52px #14152d36;color:var(--ink)}dialog[open]{animation:enter .22s ease-out}dialog::backdrop{background:#21243272;backdrop-filter:blur(2.5px)}@keyframes enter{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}dialog h2{font-size:18px;line-height:1.35;margin:0 0 10px}dialog p{font-size:14px;color:#515969;margin:8px 0 14px}dialog .row{display:flex;justify-content:flex-end;gap:8px;margin-top:19px}.btn{border:0;border-radius:99px;background:#f0f1f6;font-weight:650;padding:9px 17px;min-height:44px;font-size:14px}.btn.primary{background:var(--blue);color:white}.btn.primary:hover:not(:disabled){background:var(--blue-dark)}.btn.primary:disabled{opacity:.49}.btn.wide{width:100%;margin-top:13px}.step{display:inline-block;vertical-align:2px;background:#edf0fc;color:#4258b3;border-radius:99px;padding:3px 7px;font-size:11px;margin-right:6px}.question{background:#f5f6f9;border:1px solid #e9ebf2;border-radius:11px;padding:9px 12px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:110px;overflow:auto;margin-bottom:8px}dialog textarea{border:1px solid #daddf0;width:100%;padding:9px 11px;border-radius:13px;resize:vertical;min-height:86px;max-height:210px;display:block}dialog textarea:focus-visible{outline-offset:0}.reward{border:1px solid #dfe9eb;background:linear-gradient(100deg,#f3f5ff,#edfbf4);border-radius:14px;display:flex;align-items:center;gap:12px;padding:11px 13px;margin:10px 0}.reward strong{font-size:24px;color:#4157d0}.reward b,.reward small{display:block;font-size:13px}.reward small{color:#5b6876}.gift{width:42px;height:42px;color:#5364ea;margin-bottom:8px}.toast{position:fixed;bottom:125px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 36px);z-index:2;padding:8px 13px;background:#25293b;color:white;border-radius:9px;font-size:13px;text-align:center}.drawer .links{display:grid;gap:8px;margin-top:14px}.drawer .btn{text-align:left;border-radius:12px}.drawer .btn:hover{background:#e9ecf8}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}@media(max-height:490px){.welcome{padding:12px 4px}.welcome p{margin-bottom:10px}.welcome h1{margin-bottom:5px}.band{padding-block:4px}header{min-height:42px}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="menu-i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="info-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol><symbol id="up-i" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol><symbol id="gift-i" viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M12 21V7m-9 3a2 2 0 1 1 0-4h18a2 2 0 1 1 0 4M12 6C4 6 6 0 9 2c2 1 3 4 3 4Zm0 0c8 0 6-6 3-4-2 1-3 4-3 4Z"/></symbol>
+</defs></svg>
+<div class="app">
+<div class="band">✦ 完全免费 · 无需登录 · 自助思考</div>
+<header><button class="icon" id="menu" aria-label="打开对话菜单"><svg aria-hidden="true" class="glyph"><use href="#menu-i"/></svg></button><strong id="title">新对话</strong><span class="pill">完全免费</span><button class="icon" id="about" aria-label="关于本演示"><svg aria-hidden="true" class="glyph"><use href="#info-i"/></svg></button></header>
+<main class="main" id="main">
+<section class="welcome" id="welcome"><h1>我是 DeepThink，很高兴见到你！</h1><p>我可以帮你思考、写代码、解决问题。<br>把你的任务交给我吧～</p><div class="promo">🔥 完全免费 · 不限次数 · 无需付费</div><button class="example" id="example">试一个示例问题</button></section>
+<section class="feed" id="feed" aria-label="对话记录" role="log" hidden></section>
+</main>
+<div class="bottom"><form class="composer" id="compose">
+<textarea id="prompt" rows="1" maxlength="6000" placeholder="给 DeepThink 发送消息" aria-label="输入你的问题"></textarea>
+<div class="tools"><button class="chip" id="think" type="button" aria-pressed="true">⚛ 深度思考</button><button class="chip" id="search" type="button" aria-pressed="false">◎ 智能搜索</button><button class="send" id="send" aria-label="发送问题" disabled><svg aria-hidden="true" class="glyph"><use href="#up-i"/></svg></button></div></form>
+<p class="fine">趣味演示 · 不接入 AI · 输入仅留在本页</p></div>
+</div>
+<dialog id="task" aria-labelledby="task-title">
+<section id="gate"><h2 id="task-title">ⓘ 需要先完成一个任务</h2><p>为保障服务稳定与资源合理分配，回答前需要完成一次<b>简单验证</b>。<br>任务通过后即可查看本次回答。</p><div class="row"><button class="btn" id="decline">否</button><button class="btn primary" id="accept">是</button></div></section>
+<form id="solve" hidden aria-labelledby="solve-title"><h2 id="solve-title"><span class="step">任务 1/1</span>请回答下面的问题</h2><p>这个问题只有你会答，所以请你先答一遍，答完我们就免费告诉你答案。</p><div class="question" id="question"></div><textarea id="answer" rows="3" maxlength="12000" placeholder="在这里输入你的答案…（随便写也行）" aria-label="为自己的问题写答案"></textarea><button class="btn primary wide" id="submit-answer" disabled>提交答案</button></form>
+<section id="earned" hidden aria-labelledby="earned-title"><svg aria-hidden="true" class="glyph gift"><use href="#gift-i"/></svg><h2 id="earned-title">恭喜你，任务完成！</h2><p>你已获得 <b>1 次免费使用额度</b>，本次回答已免费解锁。</p><div class="reward"><strong>+1</strong><div><b>免费额度已到账</b><small>仅限本次使用</small></div></div><p>温馨提示：下次提问仍需完成任务。毕竟免费也需要付出一点脑力。</p><button class="btn primary wide" id="reveal">查看我的回答</button></section>
+</dialog>
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title"><h2 id="drawer-title">DeepThink · 自助思考版</h2><p>根据你发的参考重做的趣味演示。没有模型、联网搜索、账户或真实额度。刷新页面会清空对话。</p><div class="links"><button class="btn" id="new-chat">＋ 新对话</button><button class="btn" id="close-drawer">返回对话</button></div></dialog>
+<div class="toast" role="status" id="toast" hidden></div>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const E=Object.fromEntries(['main','welcome','feed','title','compose','prompt','send','task','gate','solve','earned','question','answer','submit-answer','accept','decline','reveal','drawer','think','search','toast','menu','about','example','new-chat','close-drawer'].map(id=>[id,by(id)]));
+let pending=null,timer,stage='gate';
+const toast=msg=>{clearTimeout(timer);E.toast.textContent=msg;E.toast.hidden=false;timer=setTimeout(()=>{E.toast.hidden=true},2000)};
+function make(tag,cls,txt){const node=document.createElement(tag);if(cls)node.className=cls;if(txt!==undefined)node.textContent=txt;return node}
+function sizePrompt(){E.prompt.style.height='auto';E.prompt.style.height=Math.min(E.prompt.scrollHeight,108)+'px';E.send.disabled=!E.prompt.value.trim()||!!pending}
+function endScroll(){requestAnimationFrame(()=>{E.main.scrollTop=E.main.scrollHeight})}
+function setStage(name,focus){stage=name;for(const key of ['gate','solve','earned'])E[key].hidden=key!==name;E.task.setAttribute('aria-labelledby',{'gate':'task-title','solve':'solve-title','earned':'earned-title'}[name]);if(focus)focus.focus()}
+function begin(input){
+ if(pending||!input.trim())return;
+ const article=make('article','turn');
+ article.append(make('div','bubble text',input));
+ E.feed.append(article);E.welcome.hidden=true;E.feed.hidden=false;
+ if(E.title.textContent==='新对话')E.title.textContent=input.trim().replace(/\s+/g,' ');
+ pending={question:input,article,deep:E.think.getAttribute('aria-pressed')==='true',started:0,output:''};
+ E.prompt.value='';sizePrompt();setStage('gate');E.task.showModal();E.accept.focus();endScroll()
+}
+function cancel(){
+ if(!pending)return;
+ if(stage==='earned'){reveal();return}
+ const item=pending;pending=null;E.task.close();
+ item.article.remove();
+ if(!E.feed.childElementCount){E.feed.hidden=true;E.welcome.hidden=false;E.title.textContent='新对话'}
+ E.prompt.value=item.question;sizePrompt();E.prompt.focus()
+}
+async function copy(text,button){
+ try{await navigator.clipboard.writeText(text)}catch{
+  const box=make('textarea');box.value=text;box.setAttribute('readonly','');box.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.append(box);box.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch{}box.remove();button.focus();
+  if(!ok){toast('复制不可用，请选中答案手动复制');return}
+ }
+ toast('已复制')
+}
+function reveal(){
+ if(!pending||stage!=='earned')return;
+ const p=pending;pending=null;E.task.close();
+ const reply=make('div','reply');
+ const detail=make('details');detail.append(make('summary','',p.deep?'✧ 已深度思考（用时 '+p.seconds+' 秒）':'✧ 已完成自助思考'),make('div','','这些时间都是你自己花的。没有模型替你思考。'));
+ const meta=make('div','reply-meta'),cp=make('button','','复制');
+ cp.type='button';cp.onclick=()=>copy(p.output,cp);meta.append(cp,make('span','','本回答由你自己提供 · 0 元'));
+ reply.append(detail,make('p','text',p.output),meta);p.article.append(reply);sizePrompt();endScroll();
+ cp.focus({preventScroll:true})
+}
+E.prompt.addEventListener('input',sizePrompt);
+E.prompt.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&(e.ctrlKey||e.metaKey)){e.preventDefault();E.compose.requestSubmit()}});
+E.compose.onsubmit=e=>{e.preventDefault();begin(E.prompt.value)};
+E.accept.onclick=()=>{if(!pending)return;E.question.textContent=pending.question;E.answer.value='';E['submit-answer'].disabled=true;pending.started=performance.now();setStage('solve',E.answer)};
+E.decline.onclick=cancel;E.task.addEventListener('cancel',e=>{e.preventDefault();cancel()});
+E.answer.oninput=()=>{E['submit-answer'].disabled=!E.answer.value.trim()};
+E.solve.onsubmit=e=>{e.preventDefault();if(!pending||stage!=='solve'||!E.answer.value.trim())return;pending.output=E.answer.value;pending.seconds=((performance.now()-pending.started)/1000).toFixed(1);setStage('earned',E.reveal)};
+E.reveal.onclick=reveal;
+E.think.onclick=()=>{const next=E.think.getAttribute('aria-pressed')!=='true';E.think.setAttribute('aria-pressed',String(next))};
+E.search.onclick=()=>toast('离线演示，不会发起搜索');
+E.example.onclick=()=>{E.prompt.value='为什么讨论 AI 幻觉的问题现在越来越少了？';sizePrompt();E.prompt.focus()};
+E.menu.onclick=E.about.onclick=()=>E.drawer.showModal();
+E['close-drawer'].onclick=()=>E.drawer.close();
+E['new-chat'].onclick=()=>{E.drawer.close();E.feed.replaceChildren();E.feed.hidden=true;E.welcome.hidden=false;E.title.textContent='新对话';E.prompt.value='';sizePrompt()};
+sizePrompt();
+</script>
+</body>
+</html>
