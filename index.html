@@ -30,6 +30,8 @@ nav a[aria-current]:after{content:'';position:absolute;bottom:-4px;width:7px;hei
 #sound{width:38px;height:38px}
 .tools a{gap:8px}
 .copy{position:absolute;top:50%;transform:translateY(-50%);left:8%;width:43%;text-shadow:0 2px 6px #17134888}
+.lab-link{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;white-space:nowrap}
+.lab-link:hover{color:white}
 .intro,.kicker{font-weight:700;display:flex;align-items:center;gap:14px;font-size:clamp(18px,1.55vw,30px);letter-spacing:2px}
 .intro svg{width:1.24em;filter:drop-shadow(0 3px #832c68)}
 h1{margin:2.8vh 0 4.4vh;width:min(40vw,78vh);line-height:0}
@@ -305,7 +307,7 @@ nav{left:42%;gap:2.5vw}
 <div class="copy">
 <div class="intro"><svg viewBox="0 0 13 11"><path fill="#ff819f" d="M1 1h1V0h3v1h1v1h1V1h1V0h3v1h1v1h1v3h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V5H0V2h1Z"/><path fill="#ffe2df" d="M2 2h2v1H3v1H2Z"/></svg>你好，我是</div>
 <h1 aria-label="uwu9039"></h1>
-<p>中国传媒大学 · 数字媒体技术<br>写点实用的小插件，也做些好玩的 AI 实验。</p>
+<p>中国传媒大学 · 数字媒体技术<br>写点实用的小插件，也开了间<a class="lab-link" href="./lab/">开源实验室 ↗</a></p>
 <div class="actions"><a class="btn primary" href="#projects"><b data-icon="game"></b>探索作品</a><a class="btn" href="#about"><b data-icon="user"></b>关于我</a></div>
 </div></section>
 <section id="projects" class="scene"><div class="copy">
@@ -367,10 +369,10 @@ for(const c of 'uwu9039'){
 }
 $('h1').innerHTML='<svg viewBox="0 0 '+(x-1.55)+' 11" shape-rendering="crispEdges"><path fill="#241746" transform="translate(0 1.1)" d="'+d+'"/><path fill="#bd9fea" transform="translate(0 .65)" d="'+d+'"/><path fill="#fff9e7" d="'+d+'"/></svg>'
 const projects=[
- ['RepoTown','repotown','game','Canvas · JavaScript','把 GitHub 仓库或 Markdown 变成一座像素小镇。推门进屋读文档，逛累了就找把椅子坐一会儿。','在线试玩','https://uwu9039.github.io/repotown/?repo=uwu9039/uwu9039'],
- ['归档回收站','dsh-unarchive','folder','DeepSeek Harness · JavaScript','手滑归档的会话去哪了？在 DeepSeek Harness 里翻一翻回收站，把想继续的对话找回来。','查看 npm','https://www.npmjs.com/package/dsh-unarchive'],
+ ['RepoTown','repotown','game','Canvas · JavaScript','把代码仓库变成一座像素小镇。按 / 查找文件，让角色带你走到书架前。逛累了，椅子也能坐。','查找 Fiber','https://uwu9039.github.io/repotown/?town=react-town&amp;library=1&amp;find=fiber'],
+ ['归档回收站','dsh-unarchive','folder','DeepSeek Harness · JavaScript','手滑归档的会话去哪了？在 DeepSeek Harness 里翻翻回收站。源码版还能按工作区筛选，只恢复匹配的会话。','查看 npm','https://www.npmjs.com/package/dsh-unarchive'],
  ['DSH Airbag','dsh-airbag','shield','DeepSeek Harness · TypeScript','在密钥被粘贴给 AI 之前拦住它。这个插件也会检查工作区，记录可能的泄露事件。','查看 npm','https://www.npmjs.com/package/dsh-airbag'],
- ['Token Viewer','TokenViewerExtension','chart','PowerToys · C#','打开 Windows 命令面板，查看 DeepSeek 今天用了多少 Token、发了几次请求、花了多少钱。','下载扩展','https://github.com/uwu9039/TokenViewerExtension/releases'],
+ ['Token Viewer','TokenViewerExtension','chart','PowerToys · C#','打开 Windows 命令面板，查看 DeepSeek 今天用了多少 Token、发了几次请求、花了多少钱。','商店安装','https://apps.microsoft.com/detail/9PGSWBCSXK32'],
  ['广院通','GuangYuanTongE','map','中国传媒大学 · Python','从补办校园卡到申请学籍证明，查一查去哪儿办、带什么材料。参赛版还可以把办理清单打印带走。','参赛版','https://github.com/uwu9039/cuc-campus-guide'],
  ['Codex Collab','codex-collab','code','Agent Skill · PowerShell','让 Antigravity 把代码交给 Codex 复查，或分出独立的 Git 工作树，让两个助手同时处理不同的任务。']
 ]

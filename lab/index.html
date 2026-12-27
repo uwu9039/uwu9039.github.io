@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#12152f">
+  <title>开源实验室 · uwu9039</title>
+  <meta name="description" content="旋转地图、改变 SVG 画布、切换 TOML 空白字符，在浏览器里试试四次开源贡献。Interactive notes from four open source projects.">
+  <meta property="og:title" content="开源实验室 · uwu9039">
+  <meta property="og:description" content="看看地图转到 45° 时，为什么有些点会被漏掉。另有 SVG 对齐、饼图取整和 TOML 续行实验。">
+  <meta property="og:image" content="https://uwu9039.github.io/lab/preview.png">
+  <meta property="og:image:alt" content="可调角度的像素地图，展示 Leaflet 如何计算旋转视窗的边界">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./cat.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./lab.css">
+  <script type="module" src="./lab.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <canvas id="sky" aria-hidden="true" width="640" height="104"></canvas>
+    <div class="wrap">
+      <div class="bar">
+        <a class="brand" href="../"><img alt="" src="./cat.svg" width="32" height="30">uwu9039</a>
+        <div class="links">
+          <button type="button" id="language" lang="en">EN</button>
+          <a href="https://github.com/uwu9039">GitHub ↗</a>
+        </div>
+      </div>
+      <h1 id="title">开源实验室</h1>
+      <p id="subtitle">动手改一个参数，看看代码改动前后有什么不同。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav id="projects" aria-label="实验项目"></nav>
+    <article aria-labelledby="question">
+      <div class="experiment">
+        <div class="desk">
+          <div class="tools">
+            <div id="switch"></div>
+            <div class="actions">
+              <button type="button" id="reset"></button>
+              <button type="button" id="share"></button>
+            </div>
+          </div>
+          <div id="stage"></div>
+          <div id="legend"></div>
+          <div id="controls"></div>
+        </div>
+        <div class="notes">
+          <div id="serial"></div>
+          <h2 id="question"></h2>
+          <p id="lead"></p>
+          <div class="reading" aria-live="polite" aria-atomic="true">
+            <div id="measure"></div>
+            <strong id="value"></strong>
+            <p id="finding"></p>
+          </div>
+          <p id="explain"></p>
+          <div id="evidence"></div>
+        </div>
+      </div>
+      <details id="record">
+        <summary id="record-title"></summary>
+        <div id="proof"></div>
+      </details>
+    </article>
+    <noscript>打开 JavaScript 即可使用交互演示。You can also read the <a href="https://github.com/uwu9039/uwu9039.github.io/tree/main/lab">source notes</a>.</noscript>
+    <p id="notice" role="status" hidden></p>
+  </main>
+  <footer class="wrap">
+    <span id="disclaimer"></span>
+    <a id="source" href="https://github.com/uwu9039/uwu9039.github.io/tree/main/lab"></a>
+  </footer>
+</body>
+</html>

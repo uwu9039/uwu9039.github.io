@@ -1,0 +1,60 @@
+{
+  "unit": "milliseconds per call",
+  "platform": "Windows, Node.js 24.22.3",
+  "statistic": "median of nine batches after four warmups",
+  "input": "Array.from({ length: n }, (_, i) => i % 13 + 1)",
+  "precision": 2,
+  "base": "51b1f214ab522b2737f2833b43a55b42fa219dc2",
+  "patch": "ced743685d8b5ef9cb852ee6a2d93fee35355b52",
+  "checked": 20023,
+  "timings": [
+    {
+      "n": 8,
+      "callsPerBatch": 2010,
+      "before": 0.0005898507462686395,
+      "after": 0.00040248756218903934
+    },
+    {
+      "n": 32,
+      "callsPerBatch": 332,
+      "before": 0.00209277108433748,
+      "after": 0.0015460843373494434
+    },
+    {
+      "n": 100,
+      "callsPerBatch": 76,
+      "before": 0.008557894736841981,
+      "after": 0.004023684210526007
+    },
+    {
+      "n": 500,
+      "callsPerBatch": 10,
+      "before": 0.08817999999999984,
+      "after": 0.020150000000001
+    },
+    {
+      "n": 2000,
+      "callsPerBatch": 2,
+      "before": 0.8522000000000105,
+      "after": 0.12395000000000778
+    },
+    {
+      "n": 5000,
+      "callsPerBatch": 1,
+      "before": 5.260200000000054,
+      "after": 0.30779999999992924
+    },
+    {
+      "n": 10000,
+      "callsPerBatch": 1,
+      "before": 19.35050000000001,
+      "after": 0.42859999999996035
+    },
+    {
+      "n": 20000,
+      "callsPerBatch": 1,
+      "before": 82.66470000000004,
+      "after": 1.157799999999952
+    }
+  ]
+}
