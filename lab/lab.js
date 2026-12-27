@@ -1,6 +1,6 @@
 import { decode, encode, examples, ranges } from "./models.js";
 import { drawMap, drawSky } from "./pixels.js";
-import { projects } from "./projects.js";
+import { projects, shelfURL } from "./projects.js";
 import * as views from "./views.js";
 
 const $ = id => document.getElementById(id);
@@ -126,8 +126,14 @@ async function display() {
   text("question", t(...project.question));
   text("lead", t(...project.lead));
   text("explain", t(...project.explain));
-  $("evidence").innerHTML = link(...project.link) +
-    link(id === "fabric" ? t("修复分支", "Fork patch") : t("查看改动", "View patch"), project.diff);
+  const [label, submission] = project.link;
+  const patch = id === "fabric" ? t("修复分支", "Fork patch") : t("查看改动", "View patch");
+  $("evidence").innerHTML = (project.merged
+    ? link(label + t(" 已合并", " merged"), submission) + link(t("合并提交", "Merge commit"), project.merged)
+    : link(label, submission) + link(patch, project.diff));
+  $("shelf").href = shelfURL(project, route.lang);
+  text("shelf-title", t("在像素小镇读代码", "Read in RepoTown"));
+  text("shelf-file", project.file.split("/").pop());
   text("record-title", t("怎么验证的？", "How was it tested?"));
   $("proof").innerHTML = `<div><b>${t("本地测试", "Local tests")}</b>${t(...project.test)}</div>
     <div><b>${t("实验范围", "Scope")}</b>${t(...project.scope)}

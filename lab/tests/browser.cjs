@@ -62,6 +62,10 @@ async function check(engine) {
 
     await page.locator("#tab-pygments").click();
     await expectValue("0 / 8");
+    const shelf = new URL(await page.locator("#shelf").getAttribute("href"));
+    assert.equal(shelf.searchParams.get("find"), "pygments/lexers/configs.py");
+    assert.equal(shelf.searchParams.get("lang"), "en");
+    assert.match(await page.locator("#evidence").textContent(), /#3817 merged/);
     await page.locator('#switch button[value="1"]').click();
     await expectValue("8 / 8");
     await page.locator("#doubled").check();

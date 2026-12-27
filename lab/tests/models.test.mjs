@@ -2,9 +2,26 @@ import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
 import { examples, ranges, decode, encode, mapView, svgView, stringView } from "../models.js";
-import { projects } from "../projects.js";
+import { projects, shelfURL } from "../projects.js";
 
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} ≠ ${expected}`);
+
+test("every bookshelf opens the exact file at a fixed revision", () => {
+  for (const project of Object.values(projects)) {
+    for (const lang of ["zh", "en"]) {
+      const url = new URL(shelfURL(project, lang));
+      assert.equal(url.origin + url.pathname, "https://uwu9039.github.io/repotown/");
+      const params = url.searchParams;
+      assert.equal(params.get("lang"), lang);
+      assert.equal(params.get("open"), "1");
+      assert.equal(params.get("library"), "1");
+      assert.match(params.get("repo"), /^[^/]+\/[^/]+\/commit\/[0-9a-f]{40}$/);
+      assert.equal("https://github.com/" + params.get("repo"), project.merged || project.diff);
+      assert.equal(params.get("find"), project.file);
+    }
+  }
+  assert.match(projects.pygments.merged, /^https:\/\/github.com\/pygments\/pygments\/commit\//);
+});
 
 test("project hashes round-trip in both languages", () => {
   assert.deepEqual(Object.keys(examples), Object.keys(projects));

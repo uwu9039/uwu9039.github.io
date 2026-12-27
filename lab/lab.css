@@ -124,6 +124,10 @@ h2 { font-size: clamp(25px, 2.1vw, 32px); line-height: 1.4; text-wrap: balance; 
 #evidence { gap: 10px 21px; margin-top: 21px; flex-wrap: wrap; font-size: 15px }
 #evidence a:first-child { font-weight: 700; padding: 7px 15px; border-radius: 6px; background: var(--gold); color: #382344; box-shadow: 0 3px #ae7568 }
 #evidence a:first-child:hover { background: #ffe7b1 }
+#shelf { display: inline-flex; align-items: center; gap: 12px; margin-top: 19px; max-width: 100%; color: var(--mint); font-size: 15px }
+#shelf svg { width: 36px; height: 32px; flex: none }
+#shelf:hover, #shelf:focus-visible { color: var(--gold) }
+#shelf-file { display: block; color: var(--faint); overflow-wrap: anywhere; font-size: 13px }
 #record { border-block: 1px solid var(--line); margin: 29px 0 0; padding-block: 14px }
 #record summary { cursor: pointer; font-size: 15px; font-weight: 600; width: fit-content }
 #record summary::marker { color: var(--gold) }

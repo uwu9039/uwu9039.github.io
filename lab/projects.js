@@ -1,9 +1,19 @@
 // Links point to submissions and the exact revisions behind the examples.
 // No live status badges here. GitHub is the source of truth for each review.
 const gh = "https://github.com/";
+// Each visit is pinned to a commit, so later PR revisions cannot silently
+// change the file behind the experiment. The lab itself never fetches it.
+export function shelfURL(project, lang) {
+  const repo = new URL(project.merged || project.diff).pathname.slice(1);
+  const url = new URL("https://uwu9039.github.io/repotown/");
+  url.search = new URLSearchParams({ repo, library: "1", find: project.file, open: "1", lang });
+  return url.href;
+}
+
 export const projects = {
   leaflet: {
     name: "Leaflet",
+    file: "src/map/Map.js",
     tagline: ["地图边界", "Map bounds"],
     question: ["地图转了个角度，点去哪了？", "Where did the map pins go?"],
     lead: [
@@ -28,6 +38,7 @@ export const projects = {
   },
   fabric: {
     name: "Fabric.js",
+    file: "packages/core/src/parser/applyViewboxTransform.ts",
     tagline: ["SVG 对齐", "SVG alignment"],
     question: ["没有缩放，怎么还会错位？", "How can an unscaled SVG shift?"],
     lead: [
@@ -52,6 +63,7 @@ export const projects = {
   },
   echarts: {
     name: "Apache ECharts",
+    file: "src/util/number.ts",
     tagline: ["百分比取整", "Rounding costs"],
     question: ["补齐最后一点百分比，要算多久？", "How long does rounding take?"],
     lead: [
@@ -77,6 +89,8 @@ export const projects = {
   },
   pygments: {
     name: "Pygments",
+    file: "pygments/lexers/configs.py",
+    merged: gh + "pygments/pygments/commit/6c55a7a2f9d3c106c282eec2b7d298297933e3a5",
     tagline: ["TOML 续行", "TOML escapes"],
     question: ["换了行，空格还属于字符串吗？", "Which spaces belong to the string?"],
     lead: [

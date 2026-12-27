@@ -11,7 +11,9 @@ Each example isolates one behavior. The interactive page uses small independent 
 | [Leaflet](https://uwu9039.github.io/lab/#leaflet?angle=45&lang=en) | At 45° the original bounds flatten to a line. Switch to four corners. | [PR #10793](https://github.com/Leaflet/Leaflet/pull/10793) |
 | [Fabric.js](https://uwu9039.github.io/lab/#fabric?lang=en) | Increase the height from 100 to 101. Why does the error disappear? | [Issue #11337](https://github.com/fabricjs/fabric.js/issues/11337) · [Fork patch](https://github.com/uwu9039/fabric.js/commit/f27e3b8c2a372cef506074066f46c7aac3d82fc9) |
 | [Apache ECharts](https://uwu9039.github.io/lab/#echarts?lang=en) | Compare an array of eight values with one of 20,000. | [PR #22091](https://github.com/apache/echarts/pull/22091) |
-| [Pygments](https://uwu9039.github.io/lab/#pygments?lang=en) | Toggle a second backslash. The gap becomes literal content. | [PR #3817](https://github.com/pygments/pygments/pull/3817) · [TOML strings](https://toml.io/en/v1.1.0#string) |
+| [Pygments](https://uwu9039.github.io/lab/#pygments?lang=en) | Toggle a second backslash. The gap becomes literal content. | [Merged PR #3817](https://github.com/pygments/pygments/pull/3817) · [Upstream commit](https://github.com/pygments/pygments/commit/6c55a7a2f9d3c106c282eec2b7d298297933e3a5) · [TOML strings](https://toml.io/en/v1.1.0#string) |
+
+**Read in RepoTown** opens the relevant diff at a fixed revision. Pygments uses the upstream merge, and the other experiments use the patches linked in the lab. Only following the link starts an anonymous request to GitHub in RepoTown.
 
 ## Run locally
 
