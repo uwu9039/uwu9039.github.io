@@ -11,30 +11,32 @@ export function shelfURL(project, lang) {
 }
 
 export const projects = {
-  leaflet: {
-    name: "Leaflet",
-    file: "src/map/Map.js",
-    tagline: ["地图边界", "Map bounds"],
-    question: ["地图转了个角度，点去哪了？", "Where did the map pins go?"],
+  pygments: {
+    name: "Pygments",
+    file: "pygments/lexers/configs.py",
+    merged: gh + "pygments/pygments/commit/6c55a7a2f9d3c106c282eec2b7d298297933e3a5",
+    tagline: ["TOML 续行", "TOML escapes"],
+    question: ["换了行，空格还属于字符串吗？", "Which spaces belong to the string?"],
     lead: [
-      "九个点都在黄色视窗里。把角度调到 45°，看看用 getBounds() 筛选会漏掉哪几个点。",
-      "All nine pins are inside the yellow viewport. An app filtering by getBounds() would drop the ones outside the dashed box. Try 45°.",
+      "在 TOML 多行基本字符串里，行尾的单个反斜杠会折叠一段空白。打开补丁，观察换行符和下一行缩进的颜色。",
+      "A single line-ending backslash trims a run of whitespace in a TOML multiline basic string. Switch on the patch and follow the colors across lines.",
     ],
     explain: [
-      "只换算一条对角线两端的经纬度，可能错过最北和最南的角。补丁把四个角都算进去。",
-      "The original calculation unprojects two opposite corners. With rotated axes, either of the other corners can be the northernmost point. The patch checks all four.",
+      "原词法规则会漏掉缩进，还可能把反斜杠后的首个空格当成转义内容。新规则单独标出整段空白。两个反斜杠表示字面量，空白应保留在字符串内。",
+      "The old rule misses indentation and can mark the first space as part of the escape. The patch labels the whole gap as whitespace. A doubled backslash is literal, so its following whitespace stays in the string.",
     ],
     test: [
-      "三个浏览器引擎各跑了 33 组旋转视窗。原版有 30 组漏点，补丁版为 0。另有 12 组轴对齐视窗，结果逐项一致。",
-      "In each of three browser engines, 30 of 33 rotated views missed a sample before the patch and none did after it. Twelve axis-aligned views were unchanged.",
+      "补丁通过 6,613 项测试，另有 641 项跳过。另用 Python tomllib 对照 288 份合法样例，覆盖空格、制表符、空行、Unicode、LF 和 CRLF。",
+      "6,613 tests passed, 641 skipped. A separate check against Python tomllib covered 288 valid inputs with spaces, tabs, blank lines, Unicode, LF and CRLF.",
     ],
     scope: [
-      "示例使用 400 × 400 的视窗、缩放级别 3 和旋转过的 SimpleCRS。图中以正北朝上显示视窗。四角法适合这里的线性变换，不能概括所有曲线投影。",
-      "This north-up example uses a 400 × 400 viewport at zoom 3 with a rotated SimpleCRS. Corner extrema work for this linear transform. Curved edges can require other samples.",
+      "每个点代表一个空格，箭头代表换行。这里观察的是语法高亮的词元分类。文字内容和 TOML 解析器都没有修改。",
+      "Each dot is one space, and each arrow is a newline. The change is in syntax highlighting. The input text and the TOML parser are unchanged.",
     ],
-    link: ["PR #10793", gh + "Leaflet/Leaflet/pull/10793"],
-    diff: gh + "uwu9039/Leaflet/commit/ae477e98df2d91ac976d060d6e4e6ade77d00d80",
-    icon: '<path fill="#6487ae" d="M1 3h5v11H1zM11 3h4v11h-4z"/><path fill="#92d9ad" d="M1 2h5v2H3v2H1zm0 7h2V7h3v6H3v1H1zm9-5h3V3h2v5h-3v2h3v3h-5z"/><path fill="#ffe4a0" d="M6 3h4v12H6z"/><path fill="#ff8987" d="M6 1h5v1h1v5h-1v1h-1v2H9v1H8v-1H7V8H6V7H5V2h1z"/><path fill="#fff5e2" d="M7 3h3v3H7z"/>',
+    link: ["PR #3817", gh + "pygments/pygments/pull/3817"],
+    diff: gh + "uwu9039/pygments/commit/e044e119e6edf6072d5c9e818281072660fba087",
+    more: ["TOML 规范", "TOML spec", "https://toml.io/en/v1.1.0#string"],
+    icon: '<path fill="#edcf85" d="M3 1h8v1h1v1h1v1h1v11H3z"/><path fill="#fff3cf" d="M4 2h6v3h3v9H4z"/><path fill="#d16a88" d="M5 5h4v2H5zM5 11h5v1H5z"/><path fill="#46889b" d="M5 8h7v2H5z"/>',
   },
   fabric: {
     name: "Fabric.js",
@@ -86,32 +88,5 @@ export const projects = {
     diff: gh + "uwu9039/echarts/commit/ced743685d8b5ef9cb852ee6a2d93fee35355b52",
     more: ["原始数据", "Timing data", "./pie.json"],
     icon: '<path fill="#a6b9e8" d="M1 1h1v12h13v1H1z"/><path fill="#ffc97a" d="M3 8h3v4H3z"/><path fill="#f68b91" d="M7 5h3v7H7z"/><path fill="#78e6c0" d="M11 2h3v10h-3z"/>',
-  },
-  pygments: {
-    name: "Pygments",
-    file: "pygments/lexers/configs.py",
-    merged: gh + "pygments/pygments/commit/6c55a7a2f9d3c106c282eec2b7d298297933e3a5",
-    tagline: ["TOML 续行", "TOML escapes"],
-    question: ["换了行，空格还属于字符串吗？", "Which spaces belong to the string?"],
-    lead: [
-      "在 TOML 多行基本字符串里，行尾的单个反斜杠会折叠一段空白。打开补丁，观察换行符和下一行缩进的颜色。",
-      "A single line-ending backslash trims a run of whitespace in a TOML multiline basic string. Switch on the patch and follow the colors across lines.",
-    ],
-    explain: [
-      "原词法规则会漏掉缩进，还可能把反斜杠后的首个空格当成转义内容。新规则单独标出整段空白。两个反斜杠表示字面量，空白应保留在字符串内。",
-      "The old rule misses indentation and can mark the first space as part of the escape. The patch labels the whole gap as whitespace. A doubled backslash is literal, so its following whitespace stays in the string.",
-    ],
-    test: [
-      "补丁通过 6,613 项测试，另有 641 项跳过。另用 Python tomllib 对照 288 份合法样例，覆盖空格、制表符、空行、Unicode、LF 和 CRLF。",
-      "6,613 tests passed, 641 skipped. A separate check against Python tomllib covered 288 valid inputs with spaces, tabs, blank lines, Unicode, LF and CRLF.",
-    ],
-    scope: [
-      "每个点代表一个空格，箭头代表换行。这里观察的是语法高亮的词元分类。文字内容和 TOML 解析器都没有修改。",
-      "Each dot is one space, and each arrow is a newline. The change is in syntax highlighting. The input text and the TOML parser are unchanged.",
-    ],
-    link: ["PR #3817", gh + "pygments/pygments/pull/3817"],
-    diff: gh + "uwu9039/pygments/commit/e044e119e6edf6072d5c9e818281072660fba087",
-    more: ["TOML 规范", "TOML spec", "https://toml.io/en/v1.1.0#string"],
-    icon: '<path fill="#edcf85" d="M3 1h8v1h1v1h1v1h1v11H3z"/><path fill="#fff3cf" d="M4 2h6v3h3v9H4z"/><path fill="#d16a88" d="M5 5h4v2H5zM5 11h5v1H5z"/><path fill="#46889b" d="M5 8h7v2H5z"/>',
   },
 };

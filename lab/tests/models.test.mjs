@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
-import { examples, ranges, decode, encode, mapView, svgView, stringView } from "../models.js";
+import { examples, ranges, decode, encode, svgView, stringView } from "../models.js";
 import { projects, shelfURL } from "../projects.js";
 
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} ≠ ${expected}`);
@@ -39,41 +39,14 @@ test("project hashes round-trip in both languages", () => {
 
 test("only known settings are read and numbers stay in range", () => {
   assert.deepEqual(decode("#__proto__?angle=999&lang=it&other=1&patch=x"), {
-    id: "leaflet", lang: "zh", state: { angle: 90, patch: 0 },
+    id: "pygments", lang: "zh", state: { ...examples.pygments },
   });
   assert.deepEqual(decode("#fabric?width=0&height=-1&align=1.4&patch=3").state,
     { width: 102, height: 100, align: 1, patch: 1 });
   assert.equal(decode("#echarts?sample=00").state.sample, 0);
-  assert.equal(decode("#%3Cscript%3E?angle=1e2&lang=en").state.angle, 30);
+  assert.deepEqual(decode("#%3Cscript%3E?angle=1e2&lang=en"), { id: "pygments", lang: "en", state: examples.pygments });
+  assert.deepEqual(decode("#leaflet?angle=45&lang=en"), { id: "pygments", lang: "en", state: examples.pygments });
   assert.equal(decode("#pygments?blanks=2&spaces=2&width=200").state.width, undefined);
-});
-
-test("the Leaflet regression fixture has six missed pins and a wrong north edge", () => {
-  const before = mapView(examples.leaflet);
-  const after = mapView({ ...examples.leaflet, patch: 1 });
-  close(before.pins[0].lat, 33.97988191913791);
-  close(before.north, 9.150635094610971);
-  close(after.north, 34.15063509461097);
-  assert.equal(before.missed, 6);
-  assert.equal(after.missed, 0);
-  assert.equal(mapView({ angle: 45, patch: 0 }).missed, 6);
-});
-
-test("four corners cover every rotation and both versions agree at right angles", () => {
-  for (let angle = 0; angle <= 90; angle++) {
-    const view = mapView({ angle, patch: 1 });
-    for (const { lng, lat } of view.corners) {
-      assert.ok(Math.abs(lng) <= view.east + 1e-10);
-      assert.ok(Math.abs(lat) <= view.north + 1e-10);
-    }
-    assert.equal(view.missed, 0);
-    if (angle % 90 === 0) {
-      const original = mapView({ angle, patch: 0 });
-      assert.equal(original.missed, 0);
-      close(original.east, view.east);
-      close(original.north, view.north);
-    }
-  }
 });
 
 test("an unscaled centered SVG shifts by 50 viewport units", () => {

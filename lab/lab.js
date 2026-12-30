@@ -1,5 +1,5 @@
 import { decode, encode, examples, ranges } from "./models.js";
-import { drawMap, drawSky } from "./pixels.js";
+import { drawSky } from "./pixels.js";
 import { projects, shelfURL } from "./projects.js";
 import * as views from "./views.js";
 
@@ -46,8 +46,6 @@ function checkbox(key, name) {
 
 function controls(id) {
   switch (id) {
-    case "leaflet":
-      return range("angle", t("旋转角度", "Rotation"));
     case "fabric":
       return range("width", t("画布宽度", "Width")) + `<div class="extra">
         <label>${t("对齐", "Align")}
@@ -75,7 +73,6 @@ function renderValues() {
   for (const el of $("controls").querySelectorAll('input[type="range"]')) {
     let value = state[el.id];
     if (el.id === "sample") value = data ? data.timings[value].n.toLocaleString("en-US") : "–";
-    if (el.id === "angle") value += "°";
     if (el.id === "width") value += " px";
     text(el.id + "-out", value);
     el.setAttribute("aria-valuetext", value);
@@ -83,7 +80,7 @@ function renderValues() {
   views[id](state, t, data);
 }
 
-// Loading a chart is optional. A missing recording must not disable the other three cases.
+// Loading a chart is optional. A missing recording must not disable the other two cases.
 async function loadTimings() {
   const response = await fetch("./pie.json");
   if (!response.ok) throw new Error("Missing recording");
@@ -122,7 +119,7 @@ async function display() {
     if (key === id) item.setAttribute("aria-current", "page");
     else item.removeAttribute("aria-current");
   }
-  text("serial", `0${ids.indexOf(id) + 1} / 04   ·   ${project.name}`);
+  text("serial", `0${ids.indexOf(id) + 1} / 0${ids.length}   ·   ${project.name}`);
   text("question", t(...project.question));
   text("lead", t(...project.lead));
   text("explain", t(...project.explain));
@@ -165,9 +162,7 @@ async function display() {
     $("sample").disabled = !data;
   }
   $("stage").innerHTML = id === "pygments" ? "" :
-    (id === "leaflet" ? '<canvas id="island" aria-hidden="true"></canvas>' : "") +
     '<svg id="chart" viewBox="0 0 640 400" role="img"></svg>';
-  if (id === "leaflet") drawMap($("island"));
   renderValues();
 }
 

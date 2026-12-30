@@ -1,7 +1,7 @@
-import { mapView, svgView, stringView } from "./models.js";
+import { svgView, stringView } from "./models.js";
 
 const $ = id => document.getElementById(id);
-const mint = "#7ee7c3", rose = "#ff9c9e", gold = "#ffdb87", blue = "#95c8ff";
+const mint = "#7ee7c3", rose = "#ff9c9e", gold = "#ffdb87";
 const label = (color, mark, name) => {
   const line = mark === "dash" || mark === "solid";
   return `<span><i aria-hidden="true" class="${line ? mark : ""}" style="color:${color}">${line ? "" : mark}</i>${name}</span>`;
@@ -18,43 +18,6 @@ function showSVG(contents, alt) {
   const svg = $("chart");
   svg.setAttribute("aria-label", alt);
   svg.innerHTML = contents;
-}
-
-export function leaflet({ angle, patch }, t) {
-  const { north, east, corners, pins, missed } = mapView({ angle, patch });
-  const xy = p => [320 + p.lng * 4.8, 200 - p.lat * 4.8];
-  const w = east * 4.8, h = north * 4.8;
-  const shape = "M" + corners.map(p => xy(p).join(",")).join("L") + "Z";
-  const points = pins.map((pin, i) => {
-    const [x, y] = xy(pin);
-    const ring = pin.missed ? rose : mint;
-    const stroke = pin.missed ? "M-4-4 4 4M-4 4 4-4" : "M-5 0-1 4 6-4";
-    return `<g transform="translate(${x} ${y})">
-      <circle r="12" cy="2" fill="#14122c" opacity=".65"/>
-      <circle r="11" fill="${ring}" stroke="#121733" stroke-width="2.5"/>
-      <path d="${stroke}" stroke="#231830" stroke-width="3" fill="none"/>
-      ${i === 0 ? '<path d="M-16 0h-10" stroke="#fcf6e1" stroke-width="2"/><rect x="-60" y="-13" rx="4" width="36" height="26" fill="#12152f"/><text class="em" x="-52" y="6">P1</text>' : ""}
-    </g>`;
-  }).join("");
-  const alt = t(`视窗转角 ${angle}°，九个点中有 ${missed} 个在边界外`,
-    `At ${angle}°, ${missed} out of nine points are outside the calculated bounds`);
-  showSVG(`
-    <path fill="#0e1033" fill-rule="evenodd" opacity=".43" d="M0 0H640V400H0Z${shape}"/>
-    <path d="${shape}" stroke="#251c37" stroke-width="7" stroke-linejoin="round" fill="none" opacity=".58"/>
-    <path d="${shape}" stroke="${gold}" stroke-width="4" stroke-linejoin="round" fill="#ffe7a611"/>
-    <path d="M${320-w} ${200-h}h${2*w}v${2*h}h-${2*w}Z" stroke="#132544" stroke-width="6" fill="#59c5ff29"/>
-    <path d="M${320-w} ${200-h}h${2*w}v${2*h}h-${2*w}Z" stroke="${blue}" stroke-width="3.5" stroke-dasharray="9 6" fill="none"/>
-    ${points}
-    <g transform="translate(46 50)">
-      <path d="M0-11 10 15 0 10-10 15Z" fill="#ffe099" stroke="#252642" stroke-width="2"/>
-      <text class="em" text-anchor="middle" y="-17">N</text>
-    </g>`, alt);
-  $("legend").innerHTML =
-    label(gold, "solid", t("视窗", "Viewport")) + label(blue, "dash", t("边界", "Bounds")) +
-    label(mint, "✓", t("保留", "Kept")) + label(rose, "×", t("漏掉", "Missed"));
-  result(t("被边界漏掉的点", "Pins missed by the bounds"), missed + " / 9",
-    t(`P1 纬度 ${pins[0].lat.toFixed(2)}，北界 ${north.toFixed(2)}。`,
-      `P1 latitude ${pins[0].lat.toFixed(2)} · North edge ${north.toFixed(2)}`), missed ? rose : mint);
 }
 
 export function fabric({ width, height, align, patch }, t) {

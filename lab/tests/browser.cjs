@@ -23,25 +23,18 @@ async function check(engine) {
     }
 
     await page.goto(origin + "/");
-    await expectValue("6 / 9");
-    const end = await page.evaluate(() => {
-      // A history update for each input used to cause WebKit to drop later changes.
-      const slider = document.getElementById("angle");
-      for (let i = 0; i < 500; i++) {
-        slider.value = i % 91;
-        slider.dispatchEvent(new Event("input", { bubbles: true }));
-      }
-      slider.dispatchEvent(new Event("change", { bubbles: true }));
-      return location.hash;
-    });
-    assert.equal(end, "#leaflet?angle=44");
+    await expectValue("0 / 8");
+    assert.equal(await page.locator("#projects a").count(), 3);
+    assert.equal(await page.locator("#tab-leaflet").count(), 0);
     await page.locator('#switch button[value="1"]').click();
-    await expectValue("0 / 9");
+    await expectValue("8 / 8");
     await page.locator("#language").click();
     await page.reload();
-    await expectValue("0 / 9");
-    assert.equal(await page.locator("#angle").inputValue(), "44");
+    await expectValue("8 / 8");
     assert.equal(await page.locator("html").getAttribute("lang"), "en");
+    await page.goto(origin + "/#leaflet?angle=45&lang=en");
+    await expectValue("0 / 8");
+    assert.equal(await page.locator("body").getAttribute("data-case"), "pygments");
 
     await page.locator("#tab-fabric").click();
     await expectValue("50 px");
